@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171916">
+  <meta name="theme-color" content="#141517">
   <meta name="description" content="Jiayi (Arthur) Qiu, an Honors Carolina undergraduate studying continual learning and reliable long-horizon agents.">
   <title>Jiayi (Arthur) Qiu</title>
   <link rel="canonical" href="https://arthurqqqq.github.io/">
   <link rel="preload" href="google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=editorial">
-  <script type="module" src="research-scroll.js?v=editorial"></script>
+  <link rel="stylesheet" href="styles.css?v=project-previews">
+  <script type="module" src="research-scroll.js?v=project-previews"></script>
 </head>
 <body id="home">
+  <div class="pegboard" aria-hidden="true"><div class="pegboard-light"></div></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -32,45 +33,53 @@
   </header>
 
   <main id="main">
-    <section class="hero container" aria-labelledby="profile-name">
-      <div class="hero-content">
-        <h1 id="profile-name">Arthur Qiu<span class="formal-name">Jiayi Qiu</span></h1>
-        <p class="research-thesis">I study how agents learn continually from experience and stay reliable over long horizons.</p>
-        <div class="hero-details">
-          <p class="affiliation"><img class="unc-mark" src="unc-interlocking-nc.png" alt="" width="29" height="23"> <span>Honors Carolina undergraduate at UNC–Chapel Hill</span></p>
-          <p>I major in computer science and economics and minor in mathematics.</p>
-          <p>I work with <a href="https://www.ssriva.com/">Shashank Srivastava</a> (<a href="https://l3.cs.unc.edu/" aria-label="Learning from Language Lab (L³)">Lab</a>) and <a href="https://cs.unc.edu/person/snigdha-chaturvedi/">Snigdha Chaturvedi</a> (<a href="https://nlp.cs.unc.edu/#lab-Chaturvedi-Lab" aria-label="Chaturvedi Lab">Lab</a>). I’m writing my honors thesis in economics with <a href="https://econ.unc.edu/people/hansen-peter/">Peter R. Hansen</a>.</p>
-          <nav class="social-links" aria-label="Contact">
-            <a href="mailto:arthurq@ad.unc.edu">Email</a>
-          </nav>
+    <section class="hero container rail-card" aria-labelledby="profile-name">
+      <div class="hero-identity">
+        <div class="portrait-mount">
+          <img class="portrait" src="portrait.jpg?v=256" alt="Jiayi (Arthur) Qiu" width="256" height="256" fetchpriority="high">
+        </div>
+        <div class="hero-name">
+          <h1 id="profile-name">
+            Arthur Qiu
+            <span class="formal-name">Jiayi Qiu</span>
+          </h1>
+          <p class="research-thesis">I study how agents learn continually from experience and stay reliable over long horizons.</p>
         </div>
       </div>
-      <div class="portrait-mount">
-        <img class="portrait" src="portrait.jpg?v=256" alt="Jiayi (Arthur) Qiu" width="256" height="256" fetchpriority="high">
+      <div class="hero-details">
+        <p class="affiliation"><img class="unc-mark" src="unc-interlocking-nc.png" alt="" width="29" height="23"> <span>Honors Carolina undergraduate at UNC–Chapel Hill</span></p>
+        <p>I major in computer science and economics and minor in mathematics.</p>
+        <p>I work with <a href="https://www.ssriva.com/">Shashank Srivastava</a> (<a href="https://l3.cs.unc.edu/" aria-label="Learning from Language Lab (L³)">Lab</a>) and <a href="https://cs.unc.edu/person/snigdha-chaturvedi/">Snigdha Chaturvedi</a> (<a href="https://nlp.cs.unc.edu/#lab-Chaturvedi-Lab" aria-label="Chaturvedi Lab">Lab</a>). I’m writing my honors thesis in economics with <a href="https://econ.unc.edu/people/hansen-peter/">Peter R. Hansen</a>.</p>
+        <nav class="social-links" aria-label="Contact">
+          <a href="mailto:arthurq@ad.unc.edu">Email</a>
+        </nav>
       </div>
     </section>
 
     <section class="profile-section container" id="profiles" aria-label="Research profiles">
       <div class="profile-grid">
         <article class="profile-card" aria-labelledby="github-title">
-          <a class="profile-link" href="https://github.com/ArthurQQQQ" aria-labelledby="github-title" aria-describedby="github-summary github-stars">
-            <div class="profile-copy">
-              <h2 id="github-title">GitHub</h2>
-              <p class="profile-summary" id="github-summary">Research workflows and public code.</p>
-              <span class="profile-stat" id="github-stars" aria-label="45 stars received across public non-fork repositories">45 stars</span>
-            </div>
+          <a class="profile-link rail-card" href="https://github.com/ArthurQQQQ" aria-labelledby="open-github-profile" aria-describedby="github-summary github-stars">
+            <header class="profile-card-header">
+              <div class="profile-card-title">
+                <h2 id="github-title">GitHub</h2>
+                <span class="profile-stat" id="github-stars" aria-label="43 stars received across public non-fork repositories">43 stars</span>
+              </div>
+              <span class="profile-action" id="open-github-profile">View GitHub</span>
+            </header>
             <div class="profile-preview">
               <img src="github-page-preview.jpg?v=project-venues" width="1280" height="640" decoding="async"
                 alt="Public GitHub profile with the avatar, repository navigation, and research README">
             </div>
+            <p class="profile-summary" id="github-summary">Research workflows and public code.</p>
           </a>
         </article>
         <article class="profile-card" id="scholar-preview" aria-labelledby="scholar-title">
-          <a class="profile-link" href="https://scholar.google.com/citations?user=WC9dYREAAAAJ&amp;hl=en" aria-labelledby="scholar-title" aria-describedby="scholar-summary">
-            <div class="profile-copy">
+          <a class="profile-link rail-card" href="https://scholar.google.com/citations?user=WC9dYREAAAAJ&amp;hl=en" aria-labelledby="open-scholar-profile">
+            <header class="profile-card-header">
               <h2 id="scholar-title">Google Scholar</h2>
-              <p class="profile-summary" id="scholar-summary">Publications and citations.</p>
-            </div>
+              <span class="profile-action" id="open-scholar-profile">View Scholar</span>
+            </header>
             <div class="profile-preview">
               <img src="scholar-page-preview.jpg?v=poise" width="1280" height="720" decoding="async"
                 alt="Public Google Scholar profile with the publication list and citation panel">
@@ -82,13 +91,13 @@
 
     <section class="section-block" id="research" aria-labelledby="research-title">
       <div class="container">
-        <div class="section-heading">
+        <div class="rail-heading rail-card">
           <h2 id="research-title">Publications</h2>
           <a id="paper-preview-link" href="https://arthurqqqq.github.io/#research" hidden>View animations on the live site</a>
         </div>
         <ol class="publication-list">
           <li>
-            <article class="publication" id="bridge-starvation">
+            <article class="publication rail-card" id="bridge-starvation">
               <div class="paper-copy">
                 <div class="entry-heading">
                   <h3>Bridge Starvation</h3>
@@ -119,7 +128,7 @@
             </article>
           </li>
           <li>
-            <article class="publication">
+            <article class="publication rail-card">
               <div class="paper-copy">
                 <div class="entry-heading">
                   <h3>Atom-Keyed Retrieval</h3>
@@ -150,7 +159,7 @@
             </article>
           </li>
           <li id="poise">
-            <article class="publication">
+            <article class="publication rail-card">
               <div class="paper-copy">
                 <div class="entry-heading">
                   <h3>Correcting Noise-Mispecified Operator Selection in Wild Compound LLM Agents</h3>
@@ -181,7 +190,7 @@
             </article>
           </li>
           <li>
-            <article class="publication">
+            <article class="publication rail-card">
               <div class="paper-copy">
                 <div class="entry-heading">
                   <h3>SIFT</h3>
@@ -217,12 +226,12 @@
 
     <section class="section-block" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-heading">
+        <div class="rail-heading rail-card">
           <h2 id="projects-title">Projects</h2>
         </div>
         <ul class="projects-list">
           <li>
-            <article class="workflow-card" aria-labelledby="neuralbank-title">
+            <article class="workflow-card rail-card" aria-labelledby="neuralbank-title">
               <div class="workflow-copy">
                 <h3 id="neuralbank-title"><a href="https://arthurqqqq.github.io/NeuralBank/">NeuralBank</a></h3>
                 <p>Explore 64 neural architectures and mechanisms through diagrams and quizzes. Compare related models, follow prerequisites, and pick up where you left off in the same browser. <a href="https://github.com/ArthurQQQQ/NeuralBank" aria-label="NeuralBank source code">Source</a></p>
@@ -234,7 +243,7 @@
             </article>
           </li>
           <li>
-            <article class="workflow-card" aria-labelledby="skill-editor-title">
+            <article class="workflow-card rail-card" aria-labelledby="skill-editor-title">
               <div class="workflow-copy">
                 <h3 id="skill-editor-title"><a href="https://github.com/ArthurQQQQ/skill-engine">Skill Editor</a></h3>
                 <p>Browse your local skill library and compare instructions that overlap. Check the source, version, and destination before installing, then restore a backed-up version if needed.</p>
@@ -246,7 +255,7 @@
             </article>
           </li>
           <li>
-            <article class="workflow-card" aria-labelledby="structure-review-title">
+            <article class="workflow-card rail-card" aria-labelledby="structure-review-title">
               <div class="workflow-copy">
                 <h3 id="structure-review-title"><a href="https://github.com/ArthurQQQQ/advisor-ready-paper-structure">Paper Structure Review</a></h3>
                 <p>Turn a paper PDF into an argument map you can review offline. Follow claims to highlighted passages, flag missing comparisons, and approve suggested edits one at a time.</p>
@@ -258,7 +267,7 @@
             </article>
           </li>
           <li>
-            <article class="workflow-card" aria-labelledby="paper-presentation-title">
+            <article class="workflow-card rail-card" aria-labelledby="paper-presentation-title">
               <div class="workflow-copy">
                 <h3 id="paper-presentation-title"><a href="https://github.com/ArthurQQQQ/paper-presentation-skill">Paper → Presentation</a></h3>
                 <p>Turn a paper into a timed research talk using its original figures. Choose which mechanism and results to cover, then rehearse with notes for each slide.</p>
@@ -270,7 +279,7 @@
             </article>
           </li>
           <li>
-            <article class="workflow-card" aria-labelledby="classroom-title">
+            <article class="workflow-card rail-card" aria-labelledby="classroom-title">
               <div class="workflow-copy">
                 <h3 id="classroom-title"><a href="https://github.com/ArthurQQQQ/COMP523-TeamH">Classroom Scheduling</a></h3>
                 <p>Built for the UNC–Chapel Hill Department of Computer Science. Staff can find available rooms by time and capacity, flag double bookings, and sync classroom assignments with Google Calendar.</p>
