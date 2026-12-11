@@ -8,8 +8,8 @@
   <title>Jiayi (Arthur) Qiu</title>
   <link rel="canonical" href="https://arthurqqqq.github.io/">
   <link rel="preload" href="assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles/styles.css?v=project-previews">
-  <script type="module" src="assets/scripts/research-scroll.js?v=project-previews"></script>
+  <link rel="stylesheet" href="assets/styles/styles.css?v=homepage-20261211">
+  <script type="module" src="assets/scripts/research-scroll.js?v=homepage-20261211"></script>
 </head>
 <body id="home">
   <div class="pegboard" aria-hidden="true"><div class="pegboard-light"></div></div>
@@ -18,14 +18,6 @@
     <div class="container header-inner">
       <a class="wordmark" href="#home">Arthur Qiu</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <details class="nav-profiles" id="nav-profiles">
-          <summary>Profiles</summary>
-          <ul class="nav-profile-links">
-            <li><a href="#profiles">Profile previews</a></li>
-            <li><a href="https://github.com/ArthurQQQQ">GitHub</a></li>
-            <li><a href="https://scholar.google.com/citations?user=WC9dYREAAAAJ&amp;hl=en">Google Scholar</a></li>
-          </ul>
-        </details>
         <a href="#research">Publications</a>
         <a href="#projects">Projects</a>
       </nav>
@@ -50,44 +42,29 @@
         <p class="affiliation"><img class="unc-mark" src="assets/images/profile/unc-interlocking-nc.png" alt="" width="29" height="23"> <span>Honors Carolina undergraduate at UNC–Chapel Hill</span></p>
         <p>I major in computer science and economics and minor in mathematics.</p>
         <p>I work with <a href="https://www.ssriva.com/">Shashank Srivastava</a> (<a href="https://l3.cs.unc.edu/" aria-label="Learning from Language Lab (L³)">Lab</a>) and <a href="https://cs.unc.edu/person/snigdha-chaturvedi/">Snigdha Chaturvedi</a> (<a href="https://nlp.cs.unc.edu/#lab-Chaturvedi-Lab" aria-label="Chaturvedi Lab">Lab</a>). I’m writing my honors thesis in economics with <a href="https://econ.unc.edu/people/hansen-peter/">Peter R. Hansen</a>.</p>
-        <nav class="social-links" aria-label="Contact">
+        <nav class="social-links" aria-label="Contact and profiles">
+          <a href="https://github.com/ArthurQQQQ">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=WC9dYREAAAAJ&amp;hl=en">Google Scholar</a>
           <a href="mailto:arthurq@ad.unc.edu">Email</a>
         </nav>
       </div>
     </section>
 
-    <section class="profile-section container" id="profiles" aria-label="Research profiles">
+    <details class="profile-section container" id="profiles">
+      <summary>Profile previews</summary>
       <div class="profile-grid">
-        <article class="profile-card" aria-labelledby="github-title">
-          <a class="profile-link rail-card" href="https://github.com/ArthurQQQQ" aria-labelledby="open-github-profile" aria-describedby="github-summary github-stars">
-            <header class="profile-card-header">
-              <div class="profile-card-title">
-                <h2 id="github-title">GitHub</h2>
-                <span class="profile-stat" id="github-stars" aria-label="43 stars received across public non-fork repositories">43 stars</span>
-              </div>
-              <span class="profile-action" id="open-github-profile">View GitHub</span>
-            </header>
-            <div class="profile-preview">
-              <img src="assets/images/profile/github-page-preview.jpg?v=project-venues" width="1280" height="640" decoding="async"
-                alt="Public GitHub profile with the avatar, repository navigation, and research README">
-            </div>
-            <p class="profile-summary" id="github-summary">Research workflows and public code.</p>
-          </a>
-        </article>
-        <article class="profile-card" id="scholar-preview" aria-labelledby="scholar-title">
-          <a class="profile-link rail-card" href="https://scholar.google.com/citations?user=WC9dYREAAAAJ&amp;hl=en" aria-labelledby="open-scholar-profile">
-            <header class="profile-card-header">
-              <h2 id="scholar-title">Google Scholar</h2>
-              <span class="profile-action" id="open-scholar-profile">View Scholar</span>
-            </header>
-            <div class="profile-preview">
-              <img src="assets/images/profile/scholar-page-preview.jpg?v=poise" width="1280" height="720" decoding="async"
-                alt="Public Google Scholar profile with the publication list and citation panel">
-            </div>
-          </a>
-        </article>
+        <a class="profile-link" href="https://github.com/ArthurQQQQ">
+          <span>GitHub</span>
+          <img src="assets/images/profile/github-page-preview.jpg?v=project-venues" width="1280" height="640" loading="lazy" decoding="async"
+            alt="Public GitHub profile with Arthur’s research and code.">
+        </a>
+        <a class="profile-link" id="scholar-preview" href="https://scholar.google.com/citations?user=WC9dYREAAAAJ&amp;hl=en">
+          <span>Google Scholar</span>
+          <img src="assets/images/profile/scholar-page-preview.jpg?v=poise" width="1280" height="720" loading="lazy" decoding="async"
+            alt="Public Google Scholar profile with Arthur’s publications.">
+        </a>
       </div>
-    </section>
+    </details>
 
     <section class="section-block" id="research" aria-labelledby="research-title">
       <div class="container">
@@ -303,21 +280,14 @@
       document.getElementById('paper-preview-link').hidden = false;
     }
 
-    const profileMenu = document.getElementById('nav-profiles');
-    profileMenu.addEventListener('focusout', (event) => {
-      if (!profileMenu.contains(event.relatedTarget)) profileMenu.open = false;
-    });
-    profileMenu.addEventListener('click', (event) => {
-      if (event.target.closest('a')) profileMenu.open = false;
-    });
-    document.addEventListener('pointerdown', (event) => {
-      if (!profileMenu.contains(event.target)) profileMenu.open = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !profileMenu.open) return;
-      if (profileMenu.contains(document.activeElement)) profileMenu.querySelector('summary').focus();
-      profileMenu.open = false;
-    });
+    function revealProfileAnchor() {
+      if (location.hash !== '#scholar-preview') return;
+      document.getElementById('profiles').open = true;
+      requestAnimationFrame(() => document.getElementById('scholar-preview').scrollIntoView({ block: 'start' }));
+    }
+
+    window.addEventListener('hashchange', revealProfileAnchor);
+    revealProfileAnchor();
   </script>
 </body>
 </html>

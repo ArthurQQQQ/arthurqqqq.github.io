@@ -7,14 +7,6 @@ const siteHeader = document.querySelector('.site-header');
 const siteFooter = document.querySelector('.site-footer');
 const boardLight = document.querySelector('.pegboard-light');
 const profiles = document.getElementById('profiles');
-const profileGrid = profiles.querySelector('.profile-grid');
-const profileCards = [...profileGrid.querySelectorAll('.profile-card')];
-const profileLinks = profileCards.map(card => card.querySelector('.profile-link'));
-const compactProfiles = window.matchMedia('(max-width: 560px)');
-const profileStops = [
-  { row: profiles, slide: profileGrid, guides: profileLinks, compact: false },
-  ...profileCards.map((row, index) => ({ row, slide: profileLinks[index], guides: [profileLinks[index]], compact: true })),
-];
 const research = document.getElementById('research');
 const researchHeading = research.querySelector('.rail-heading');
 const projects = document.getElementById('projects');
@@ -122,7 +114,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     scrub: true,
   });
 
-  const revealTargets = main.querySelectorAll('.profile-preview, .paper-copy');
+  const revealTargets = main.querySelectorAll('.paper-copy');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting || entry.intersectionRatio < .1) continue;
@@ -132,11 +124,9 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   }, { rootMargin: '0px 0px -9% 0px', threshold: .1 });
   for (const target of revealTargets) revealObserver.observe(target);
 
-  let profileTop = 0;
   let paperTop = 0;
   let projectTop = 0;
   let paperTravel = 0;
-  let profileTravel = 0;
   let projectTravel = 0;
 
   function setRailStop(row, article, fits) {
@@ -147,25 +137,16 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   function updateRailStops() {
     const viewport = window.innerHeight;
     const headingTop = siteHeader.offsetHeight + 8;
-    profileTop = Math.max(headingTop + 4, Math.round(Math.min(108, Math.max(72, viewport * .12))));
     paperTop = headingTop + researchHeading.offsetHeight + 12;
     projectTop = headingTop + projectsHeading.offsetHeight + 12;
     paperTravel = Math.round(Math.min(220, Math.max(144, viewport * .24)));
-    profileTravel = Math.round(Math.min(136, Math.max(96, viewport * .16)));
     projectTravel = Math.round(Math.min(136, Math.max(96, viewport * .15)));
     main.style.setProperty('--section-heading-top', headingTop + 'px');
-    profiles.style.setProperty('--rail-dock-top', profileTop + 'px');
     research.style.setProperty('--rail-dock-top', paperTop + 'px');
     projects.style.setProperty('--rail-dock-top', projectTop + 'px');
     research.style.setProperty('--rail-dock-travel', paperTravel + 'px');
-    profiles.style.setProperty('--rail-dock-travel', profileTravel + 'px');
     projects.style.setProperty('--rail-dock-travel', projectTravel + 'px');
 
-    for (const link of profileLinks) link.removeAttribute('data-rail-engaged');
-    for (const stop of profileStops) {
-      const fits = stop.compact === compactProfiles.matches && stop.slide.offsetHeight <= viewport - profileTop - 24;
-      stop.row.toggleAttribute('data-rail-stop', fits);
-    }
     for (const story of stories) {
       setRailStop(story.row, story.article, viewport >= 560 && story.article.offsetHeight <= viewport - paperTop - 24);
     }
@@ -199,24 +180,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 
   updateRailStops();
   ScrollTrigger.addEventListener('refreshInit', updateRailStops);
-
-  function registerGuide(row, guides, dockTop, travel, isCurrent = () => true) {
-    function updateGuide({ isActive }) {
-      if (!isCurrent()) return;
-      for (const guide of guides) guide.toggleAttribute('data-rail-engaged', isActive === true && row.hasAttribute('data-rail-stop'));
-    }
-    ScrollTrigger.create({
-      trigger: row,
-      start: () => dockStart(row, dockTop()),
-      end: () => dockStart(row, dockTop()) + travel(),
-      onToggle: updateGuide,
-      onRefresh: updateGuide,
-    });
-  }
-
-  for (const stop of profileStops) {
-    registerGuide(stop.row, stop.guides, () => profileTop, () => profileTravel, () => stop.compact === compactProfiles.matches);
-  }
 
   function registerStory(story, dockTop, travel) {
     const bounds = () => visualBounds(story.row, story.figure, dockTop(), travel());
@@ -269,7 +232,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   resizeObserver.observe(siteFooter);
   resizeObserver.observe(researchHeading);
   resizeObserver.observe(projectsHeading);
-  for (const link of profileLinks) resizeObserver.observe(link);
+  resizeObserver.observe(profiles);
   for (const { article } of [...stories, ...workflows]) resizeObserver.observe(article);
   window.addEventListener('resize', scheduleRefresh, { passive: true });
 
@@ -282,13 +245,11 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     ScrollTrigger.removeEventListener('refreshInit', updateRailStops);
     research.removeAttribute('data-scroll-motion');
     main.style.removeProperty('--section-heading-top');
-    for (const section of [profiles, research, projects]) {
+    for (const section of [research, projects]) {
       section.style.removeProperty('--rail-dock-top');
       section.style.removeProperty('--rail-dock-travel');
     }
     projects.style.removeProperty('--project-end-clearance');
-    for (const stop of profileStops) stop.row.removeAttribute('data-rail-stop');
-    for (const link of profileLinks) link.removeAttribute('data-rail-engaged');
     for (const { row, article, figure } of workflows) {
       setRailStop(row, article, false);
       figure.style.removeProperty('--preview-progress');
